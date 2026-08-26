@@ -1,30 +1,56 @@
-# SAE 2.03 : Administration Système & Services Réseau
+# SAE 2.03 - Administration système et services réseau
 
-## Présentation du Projet
-Ce projet a pour objectif la mise en place et l'administration complète d'un environnement serveur sous Linux (Debian). Il vise à maîtriser l'installation, la configuration et la maintenance de services réseau essentiels dans un contexte professionnel.
+## Présentation
 
-L'accent est mis sur l'automatisation des tâches d'administration via des scripts Shell et la sécurisation basique du système.
+Projet académique de BUT Informatique consacré à l'installation et à l'administration d'un environnement serveur Linux dans une machine virtuelle.
 
-## Architecture & Services Déployés
-Le projet consiste en la configuration d'une machine virtuelle jouant le rôle de serveur central pour un réseau local.
+L'objectif était de pratiquer les bases de l'administration système, des services réseau et de l'automatisation Bash dans un environnement de laboratoire.
 
-1.  **Système d'Exploitation :** Installation et partitionnement d'un serveur Debian (CLI).
-2.  **Service DHCP :** Configuration de l'attribution dynamique d'adresses IP pour les clients du réseau.
-3.  **Service DNS (Bind9) :** Mise en place d'une résolution de noms locale.
-4.  **Service Web (Apache/Nginx) :** Hébergement d'un site intranet et configuration des Virtual Hosts.
-5.  **Gestion des Utilisateurs :** Création de comptes, gestion des groupes et permissions (sudo).
+## Environnement étudié
 
-## Compétences Techniques
-* **OS :** Debian Linux / Ubuntu Server
-* **Scripting :** Bash (Automatisation de l'installation des paquets et de la configuration)
-* **Réseau :** Adressage IP, Routage, SSH
-* **Virtualisation :** VirtualBox / VMware
+- Debian / Ubuntu Server
+- machine virtuelle utilisée comme serveur central
+- adressage IP statique côté serveur
+- DHCP avec ISC DHCP Server
+- DNS local avec Bind9
+- serveur web Apache2
+- gestion des utilisateurs, groupes et permissions
+- SSH et administration en ligne de commande
 
 ## Automatisation
-Le projet inclut des scripts Bash permettant de :
-* Mettre à jour le système automatiquement.
-* Installer les paquets nécessaires au démarrage.
-* Configurer les variables d'environnement.
 
----
-*Projet validant les compétences d'administration système et réseau (SAE 2.03) du BUT Informatique.*
+Le dépôt contient `install_services.sh`, un script Bash qui :
+
+1. vérifie les privilèges root ;
+2. met à jour les paquets du système ;
+3. installe Apache2 ;
+4. installe Bind9 ;
+5. installe ISC DHCP Server.
+
+Le script prépare l'environnement mais **ne configure pas automatiquement les fichiers DNS et DHCP**. Ces étapes restent manuelles, comme indiqué directement dans le script.
+
+## Contenu
+
+```text
+README.md
+Rapport_Technique.md
+install_services.sh
+```
+
+## Compétences pratiquées
+
+```text
+Linux / Debian
+Bash
+systemd
+Apache2
+Bind9 / DNS
+ISC DHCP Server
+Adressage IP
+SSH
+Virtualisation
+```
+
+## Positionnement
+
+Ce projet est un laboratoire académique destiné à démontrer des bases en administration Linux et réseau. Il n'est pas présenté comme une infrastructure de production ni comme une preuve d'expertise réseau avancée.
