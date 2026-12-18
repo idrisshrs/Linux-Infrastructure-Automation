@@ -2,6 +2,8 @@
 
 Projet académique de BUT Informatique (SAE 2.03, installation de services réseau) : un script Bash qui installe les paquets de trois services réseau classiques (Apache2, Bind9, ISC DHCP Server) sur un serveur Debian ou Ubuntu, et un rapport qui décrit le laboratoire.
 
+Malgré son nom, le dépôt n'automatise pas la configuration.
+
 ## Contenu du dépôt
 
 | Fichier | Rôle |
@@ -51,3 +53,7 @@ Le détail de la démarche est dans [`Rapport_Technique.md`](Rapport_Technique.m
 ## Notions abordées
 
 Administration Linux (Debian), scripting Bash, `systemd`, DNS (Bind9), DHCP (ISC), Apache2, adressage IP, ligne de commande.
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
