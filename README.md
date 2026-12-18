@@ -1,56 +1,53 @@
-# SAE 2.03 - Administration système et services réseau
+# Linux Infrastructure Automation
 
-## Présentation
+Projet académique de BUT Informatique (SAE 2.03, installation de services réseau) : un script Bash qui installe les paquets de trois services réseau classiques (Apache2, Bind9, ISC DHCP Server) sur un serveur Debian ou Ubuntu, et un rapport qui décrit le laboratoire.
 
-Projet académique de BUT Informatique consacré à l'installation et à l'administration d'un environnement serveur Linux dans une machine virtuelle.
+## Contenu du dépôt
 
-L'objectif était de pratiquer les bases de l'administration système, des services réseau et de l'automatisation Bash dans un environnement de laboratoire.
+| Fichier | Rôle |
+| --- | --- |
+| `install_services.sh` | Script Bash qui installe Apache2, Bind9 et ISC DHCP Server |
+| `Rapport_Technique.md` | Rapport du laboratoire : environnement, services visés, démarche |
 
-## Environnement étudié
+Les fichiers de configuration (`dhcpd.conf`, zones DNS, VirtualHosts) ne sont pas versionnés dans ce dépôt. Le rapport décrit ce qui était visé, mais ces fichiers ne sont pas fournis ici.
 
-- Debian / Ubuntu Server
-- machine virtuelle utilisée comme serveur central
-- adressage IP statique côté serveur
-- DHCP avec ISC DHCP Server
-- DNS local avec Bind9
-- serveur web Apache2
-- gestion des utilisateurs, groupes et permissions
-- SSH et administration en ligne de commande
+## Ce que fait le script
 
-## Automatisation
+Le script indique comme cible Debian 11 / Ubuntu Server. `install_services.sh` :
 
-Le dépôt contient `install_services.sh`, un script Bash qui :
+1. vérifie qu'il est lancé en root et s'arrête sinon ;
+2. met à jour l'index des paquets et le système (`apt-get update && apt-get upgrade -y`) ;
+3. installe Apache2, puis l'active et le démarre avec `systemctl` ;
+4. installe Bind9 (`bind9`, `bind9utils`, `bind9-doc`) ;
+5. installe `isc-dhcp-server` ;
+6. affiche un rappel : `/etc/dhcp/dhcpd.conf` et `/etc/bind/named.conf.local` restent à configurer.
 
-1. vérifie les privilèges root ;
-2. met à jour les paquets du système ;
-3. installe Apache2 ;
-4. installe Bind9 ;
-5. installe ISC DHCP Server.
+Le script ne configure ni le DNS, ni le DHCP, ni les sites Apache.
 
-Le script prépare l'environnement mais **ne configure pas automatiquement les fichiers DNS et DHCP**. Ces étapes restent manuelles, comme indiqué directement dans le script.
+## Utilisation
 
-## Contenu
+À lancer sur un serveur Debian ou Ubuntu de test, de préférence une machine virtuelle :
 
-```text
-README.md
-Rapport_Technique.md
-install_services.sh
+```bash
+sudo bash install_services.sh
 ```
 
-## Compétences pratiquées
+Le script fait une mise à jour complète du système (`apt-get upgrade -y`), à ne pas lancer sur une machine qui n'est pas dédiée à ce test. Comme `isc-dhcp-server` est installé sans configuration, son service peut ne pas démarrer tant que `dhcpd.conf` et l'interface d'écoute ne sont pas renseignés.
 
-```text
-Linux / Debian
-Bash
-systemd
-Apache2
-Bind9 / DNS
-ISC DHCP Server
-Adressage IP
-SSH
-Virtualisation
-```
+## Services décrits dans le rapport
 
-## Positionnement
+- **DHCP** : attribution dynamique d'adresses IP sur un réseau local (plage, masque, passerelle et serveur DNS distribués).
+- **DNS** : zone locale directe et zone inverse avec Bind9, en remplacement d'un fichier `/etc/hosts`.
+- **Web** : hébergement d'un site intranet avec Apache2 et des VirtualHosts.
 
-Ce projet est un laboratoire académique destiné à démontrer des bases en administration Linux et réseau. Il n'est pas présenté comme une infrastructure de production ni comme une preuve d'expertise réseau avancée.
+Le détail de la démarche est dans [`Rapport_Technique.md`](Rapport_Technique.md).
+
+## Périmètre
+
+- Laboratoire pédagogique prévu pour une machine virtuelle.
+- Le dépôt contient l'installation des paquets ; la configuration des services est décrite dans le rapport.
+- Les adresses IP du rapport sont des adresses privées de laboratoire (plage 192.168.1.0/24).
+
+## Notions abordées
+
+Administration Linux (Debian), scripting Bash, `systemd`, DNS (Bind9), DHCP (ISC), Apache2, adressage IP, ligne de commande.
