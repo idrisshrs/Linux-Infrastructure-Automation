@@ -4,6 +4,21 @@ Projet académique de BUT Informatique (SAE 2.03, installation de services rése
 
 Malgré son nom, le dépôt n'automatise pas la configuration.
 
+## En un coup d'œil
+
+```mermaid
+flowchart LR
+  A[sudo bash install_services.sh] --> B{root ?}
+  B -- non --> S[arrêt]
+  B -- oui --> C[apt update et upgrade]
+  C --> D[Apache2 installé et démarré]
+  D --> E[Bind9 installé]
+  E --> F[ISC DHCP installé]
+  F --> G[reste à configurer : DHCP et DNS]
+```
+
+**Utilisation :** sur une machine virtuelle de test, `sudo bash install_services.sh`. Détails plus bas.
+
 ## Contenu du dépôt
 
 | Fichier | Rôle |
